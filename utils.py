@@ -56,12 +56,18 @@ def load_checkpoint(fpath):
     return checkpoint
 
 def get_logger(logger_name, log_file_path, level=logging.INFO):
+    logger = logging.getLogger(logger_name)
+    logger.setLevel(level)
+    logger.propagate = False
+
+    target_path = osp.abspath(log_file_path)
+    for handler in logger.handlers:
+        if isinstance(handler, logging.FileHandler) and handler.baseFilename == target_path:
+            return logger
+
     log_formatter = logging.Formatter('%(asctime)s %(name)s %(levelname)s %(message)s', datefmt='%m/%d/%Y %I:%M:%S %p')
     log_handler = logging.FileHandler(log_file_path)
     log_handler.setFormatter(log_formatter)
-
-    logger = logging.getLogger(logger_name)
-    logger.setLevel(level)
     logger.addHandler(log_handler)
 
     return logger

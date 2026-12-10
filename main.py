@@ -12,7 +12,7 @@ from scipy.ndimage import zoom
 from torchvision import models
 from methods import Interpretability
 from explainMethods import Explainability
-from model_copy import Net, Bottleneck
+from model_copy import Net, Bottleneck, R2Plus1dStem4MRI
 from makeCustomModel import NetCustom
 from PIL import Image
 import json
@@ -25,7 +25,7 @@ import numpy as np
 import os.path as osp
 import pickle
 from functools import partial
-from NiftyFilerLoader import R2Plus1dStem4MRI, load_checkpoint
+from utils import load_checkpoint
 import nibabel as nb
 import torchvision.transforms as transforms
 from SegmentModel.VesselSeg_UNet3d import U_Net
